@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WanderWise</title>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+   <nav>
+    <h1>WanderWise</h1>
+    <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+</nav>
+    <!-- Contact Section -->
+    <main>
+        <section>
+            <h2>Contact Us</h2>
+            <p>Questions or collabs? Send us a message.</p>
+
+            <!-- Contact Form -->
+            <form action="mailto:youremail@example.com" method="post" enctype="text/plain">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." rows="5" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+
+            <p style="font-size: 0.9em; margin-top: 10px;">
+                If you don't want to set up Formspree, change the form <code>action</code> to <code>mailto:youremail@example.com</code> (already done here).
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 WanderWise</p>
+    </footer>
+    <script>
+document.getElementById("menu-toggle").addEventListener("click", function() {
+    document.getElementById("nav-links").classList.toggle("show");
+});
+</script>
+
+
+</body>
+</html>

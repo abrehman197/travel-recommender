@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | WanderWise</title>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+   <nav>
+    <h1>WanderWise</h1>
+    <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <ul id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+    <!-- Main Content -->
+    <main>
+        <h2>Welcome to WanderWise</h2>
+        <p>
+            Discover your perfect travel destination! Whether you’re looking for sunny beaches, spiritual temples, or exciting cities,
+            WanderWise helps you find the best places to visit based on your interests.
+        </p>
+        <img src="./assets/images/beach1.jpg" alt="Beautiful Beach" style="width:100%; border-radius:8px; margin-top:20px;">
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 WanderWise</p>
+    </footer>
+    <script>
+document.getElementById("menu-toggle").addEventListener("click", function() {
+    document.getElementById("nav-links").classList.toggle("show");
+});
+</script>
+
+
+</body>
+</html>
