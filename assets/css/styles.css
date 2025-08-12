@@ -1,122 +1,61 @@
-/* General Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --accent:#0b86d6;
+  --bg:#f7f8fb;
+  --text:#222;
+  --container:1100px;
+  --nav-height:64px;
 }
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Helvetica,Arial;margin:0;color:var(--text);background:var(--bg);line-height:1.5}
+.container{max-width:var(--container);margin:0 auto;padding:0 1rem}
 
-/* Body */
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background: #f8f9fa;
-}
+/* NAV */
+.site-header{background:#fff;border-bottom:1px solid #e6e9ef;position:sticky;top:0;z-index:50}
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+.logo{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.1rem}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer}
+.menu-toggle span{display:block;width:26px;height:3px;background:#333;margin:4px 0;border-radius:2px}
 
-/* Navbar */
-nav {
-    background: #0077b6;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 20px;
-    position: relative;
-}
+/* nav content */
+.nav{display:flex;align-items:center;gap:1rem}
+.nav ul{display:flex;gap:.6rem;list-style:none;margin:0;padding:0}
+.nav ul li a{display:inline-block;text-decoration:none;color:inherit;padding:.45rem .7rem;border-radius:6px}
+.nav ul li a:hover,.nav ul li a.active{background:rgba(11,134,214,0.08);color:var(--accent)}
+.nav-search{display:flex;gap:.4rem;align-items:center;margin-left:8px}
+.nav-search input{padding:.5rem .6rem;border-radius:6px;border:1px solid #ccc}
+.btn{background:var(--accent);color:#fff;padding:.5rem .7rem;border-radius:6px;border:none;cursor:pointer}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 
-nav h1 {
-    font-size: 1.5rem;
-}
+/* HERO */
+.hero{padding:2.25rem 0}
+.hero h1{margin:0 0 .5rem;font-size:clamp(1.4rem,2.4vw,2rem)}
+.hint{color:#555;font-size:.95rem}
 
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 15px;
-}
+/* results cards */
+.results{padding:1rem 0}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 6px 18px rgba(20,30,50,0.04)}
+.card h3{margin:.3rem 0 .6rem}
+.card .meta{font-size:.9rem;color:#666;margin-bottom:.5rem}
+.card .images{display:flex;gap:.5rem}
+.card .images img{width:50%;height:120px;object-fit:cover;border-radius:6px}
 
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 4px;
-}
-
-nav ul li a:hover,
-nav ul li a.active {
-    background: #023e8a;
-}
-
-/* Hamburger Menu */
-.menu-toggle {
-    display: none;
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    background: white;
-    height: 3px;
-    width: 25px;
-    margin: 4px 0;
-    border-radius: 2px;
-}
-
-/* Mobile Styles */
-@media (max-width: 768px) {
-    nav ul {
-        flex-direction: column;
-        background: #0077b6;
-        position: absolute;
-        top: 60px;
-        right: 0;
-        width: 200px;
-        display: none;
-    }
-
-    nav ul.show {
-        display: flex;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
-}
-
-/* Main Content */
-main {
-    padding: 20px;
-    max-width: 800px;
-    margin: auto;
-}
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.team-card{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 6px 16px rgba(20,30,50,0.04)}
 
 /* Footer */
-footer {
-    background: #0077b6;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    margin-top: 20px;
-}
+.site-footer{padding:1rem 0;text-align:center;color:#666;margin-top:20px;background:#fff}
 
-/* Form Styling */
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+/* Responsive */
+@media (max-width:900px){
+  .nav-search input{width:140px}
 }
-
-input, textarea, button {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-button {
-    background: #0077b6;
-    color: white;
-    cursor: pointer;
-    border: none;
-}
-
-button:hover {
-    background: #023e8a;
+@media (max-width:700px){
+  .menu-toggle{display:block}
+  .nav{position:absolute;right:0;top:64px;background:#fff;flex-direction:column;padding:1rem;display:none;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+  .nav.show{display:flex}
+  .nav-search{width:100%;margin-top:.6rem}
+  .nav ul{flex-direction:column}
+  .card .images img{height:90px}
 }

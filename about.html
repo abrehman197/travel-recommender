@@ -1,53 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | WanderWise</title>
-    <link rel="stylesheet" href="./assets/css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Travel Recommendations</title>
+<style>
+/* Copy same CSS from index.html for consistency */
+:root { --accent:#0b86d6; --bg:#f7f8fb; --text:#222; --container:1100px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui, sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:#fff;border-bottom:1px solid #e6e9ef;position:sticky;top:0;z-index:100}
+.nav-row{display:flex;justify-content:space-between;align-items:center;max-width:var(--container);margin:auto;padding:0.7rem 1rem}
+.logo{font-weight:bold;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:0.8rem}
+.nav-links a{text-decoration:none;color:inherit;padding:0.4rem 0.7rem;border-radius:5px}
+.nav-links a:hover,.nav-links a.active{background:rgba(11,134,214,0.08);color:var(--accent)}
+.menu-btn{display:none;font-size:1.6rem;background:none;border:none;cursor:pointer}
+@media (max-width:768px){
+  .nav-links{display:none;flex-direction:column;background:#fff;position:absolute;top:60px;right:1rem;width:200px;border:1px solid #ddd;border-radius:6px;padding:0.5rem 0}
+  .nav-links.show{display:flex}
+  .menu-btn{display:block;color:var(--accent)}
+}
+section{max-width:var(--container);margin:auto;padding:1rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.team-card{background:#fff;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.05);padding:1rem;text-align:center}
+.site-footer{text-align:center;padding:1rem;background:#fff;margin-top:1rem;color:#555}
+</style>
 </head>
 <body>
 
-    <!-- Navigation Bar -->
-   <nav>
-    <h1>WanderWise</h1>
-    <div class="menu-toggle" id="menu-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
+<header>
+  <div class="nav-row">
+    <a href="index.html" class="logo">Travel Recs</a>
+    <button class="menu-btn" id="menu-btn">&#9776;</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <h1>About Us</h1>
+  <p>We are passionate about helping you discover the world's best destinations through a personalized travel recommendation system.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <h3>Aadil</h3>
+      <p>Founder & Developer</p>
     </div>
-    <ul id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About Us</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-    </ul>
-</nav>
+    <div class="team-card">
+      <h3>Team Member 2</h3>
+      <p>Content Curator</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Content -->
-    <main>
-        <h2>About Us</h2>
-        <p>
-            At WanderWise, we believe every journey should be unique and unforgettable.
-            Our mission is to help travelers discover destinations tailored to their preferences —
-            from breathtaking beaches to serene temples, and everything in between.
-        </p>
-        <p>
-            With a user-focused approach, we provide personalized recommendations, detailed descriptions,
-            and beautiful visuals to inspire your next adventure.
-        </p>
-        <img src="./assets/images/temple1.jpg" alt="Scenic Temple" style="width:100%; border-radius:8px; margin-top:20px;">
-    </main>
+<footer class="site-footer">
+  &copy; 2025 Travel Recs. All Rights Reserved.
+</footer>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2025 WanderWise</p>
-    </footer>
-    <script>
-document.getElementById("menu-toggle").addEventListener("click", function() {
-    document.getElementById("nav-links").classList.toggle("show");
-});
+<script>
+const menuBtn = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+menuBtn.addEventListener('click', () => { navLinks.classList.toggle('show'); });
 </script>
-
 
 </body>
 </html>
